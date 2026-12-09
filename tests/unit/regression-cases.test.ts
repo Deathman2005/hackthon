@@ -782,10 +782,13 @@ describe("20 synthetic AI analysis regression cases (mocked provider)", () => {
       }),
     });
 
-    const quote = result.requirements[0]?.sourceQuotation;
-    const start = result.requirements[0]?.sourceStartOffset!;
-    const end = result.requirements[0]?.sourceEndOffset!;
-    expect(input.slice(start, end)).toBe(quote);
+    const req0 = result.requirements[0];
+    expect(req0).toBeDefined();
+    expect(req0?.sourceStartOffset).not.toBeNull();
+    expect(req0?.sourceEndOffset).not.toBeNull();
+    const start = req0?.sourceStartOffset ?? 0;
+    const end = req0?.sourceEndOffset ?? 0;
+    expect(input.slice(start, end)).toBe(req0?.sourceQuotation);
   });
 
   it("20. avoids flagging irrelevant payment integration on portfolio request", async () => {

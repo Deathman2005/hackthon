@@ -11,12 +11,14 @@ vi.mock("groq-sdk", () => {
     status: number;
     constructor(
       status: number,
-      _error?: unknown,
+      error?: unknown,
       message?: string,
-      _headers?: unknown,
+      headers?: unknown,
     ) {
       super(message ?? "API Error");
       this.status = status;
+      void error;
+      void headers;
     }
   }
   class MockAuthenticationError extends MockAPIError {
