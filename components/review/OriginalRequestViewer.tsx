@@ -23,7 +23,7 @@ export function OriginalRequestViewer({
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-    markRef.current.scrollIntoView({
+    markRef.current.scrollIntoView?.({
       behavior: prefersReducedMotion ? "auto" : "smooth",
       block: "center",
     });

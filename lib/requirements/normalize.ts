@@ -133,6 +133,7 @@ function reconcileDeliverables(
   const unresolved: UnresolvedDeliverable[] = [];
   const warnings: string[] = [];
   const seenTitles = new Set<string>();
+  const seenRequirementIds = new Set<string>();
 
   for (const item of rawDeliverables) {
     const title = item.title.trim();
@@ -144,6 +145,7 @@ function reconcileDeliverables(
     const linkedReq = reqById.get(item.requirementId);
     if (linkedReq && linkedReq.status !== "confirmed") {
       seenTitles.add(key);
+      seenRequirementIds.add(linkedReq.id);
       unresolved.push({
         id: item.id,
         title,
@@ -170,6 +172,7 @@ function reconcileDeliverables(
     );
     if (!quoteMatch) {
       seenTitles.add(key);
+      seenRequirementIds.add(item.requirementId);
       unresolved.push({
         id: item.id,
         title,
@@ -184,6 +187,8 @@ function reconcileDeliverables(
     }
 
     seenTitles.add(key);
+    const resolvedReqId = linkedReq ? linkedReq.id : item.requirementId;
+    seenRequirementIds.add(resolvedReqId);
     confirmed.push({
       id: item.id,
       title,
@@ -191,12 +196,15 @@ function reconcileDeliverables(
       sourceQuotation: quoteMatch.matchedText,
       sourceStartOffset: quoteMatch.startOffset,
       sourceEndOffset: quoteMatch.endOffset,
-      requirementId: linkedReq ? linkedReq.id : item.requirementId,
+      requirementId: resolvedReqId,
     });
   }
 
   // Ensure verified confirmed deliverables/pages_screens not already listed appear in confirmed checklist
   for (const req of requirements) {
+    if (seenRequirementIds.has(req.id)) {
+      continue;
+    }
     if (
       req.status === "confirmed" &&
       (req.category === "deliverables" || req.category === "pages_screens") &&
@@ -206,6 +214,7 @@ function reconcileDeliverables(
       const key = normalizeKey(req.title);
       if (!seenTitles.has(key)) {
         seenTitles.add(key);
+        seenRequirementIds.add(req.id);
         confirmed.push({
           id: `deliv-${req.id}`,
           title: req.title,
@@ -223,6 +232,7 @@ function reconcileDeliverables(
       const key = normalizeKey(req.title);
       if (!seenTitles.has(key)) {
         seenTitles.add(key);
+        seenRequirementIds.add(req.id);
         unresolved.push({
           id: `unresolved-${req.id}`,
           title: req.title,
