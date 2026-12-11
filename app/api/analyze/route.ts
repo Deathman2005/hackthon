@@ -12,7 +12,7 @@ import {
 } from "@/lib/validation/input-schema";
 
 export const runtime = "nodejs";
-export const maxDuration = 30;
+export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
 const MAX_JSON_BODY_BYTES = MAX_REQUEST_CHARS * 4 + 4096;

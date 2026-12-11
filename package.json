@@ -3,6 +3,9 @@
   "version": "0.2.0",
   "private": true,
   "description": "From vague requests to clear commitments — evidence-backed project brief builder.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
